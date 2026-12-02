@@ -641,7 +641,9 @@ const INPUT = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Total work budget for the whole set (line solves + placement counts).
-const TOTAL_BUDGET = Number(process.env.MAKEFUN_TOTAL_BUDGET ?? 8_000_000);
+// Sized so a full run stays well inside the 60 s wall on one CPU:
+// ~16 microseconds per counted unit on this machine.
+const TOTAL_BUDGET = Number(process.env.MAKEFUN_TOTAL_BUDGET ?? 1_500_000);
 
 const ids = readdirSync(INPUT).sort();
 const puzzles: { id: string; puzzle: Puzzle }[] = ids.map((id) => ({
